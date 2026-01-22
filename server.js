@@ -1,8 +1,9 @@
 const express = require("express");
 const bodyParser = require("body-parser");
-
+const cors = require("cors");
 const app = express();
 
+app.use(cors({ origin: "http://localhost:3000" })); // allow Next dev server to access api
 // parse requests of content-type: application/json
 app.use(bodyParser.json());
 
@@ -15,11 +16,11 @@ app.get("/", (req, res) => {
 });
 
 require("./app/routes/product.route")(app);
-require("./app/routes/category.route")(app);
+require("./app/routes/user.route")(app);
 
 // set port, listen for requests
-app.listen(3000, () => {
-    console.log("server is rinning on port 3000.");
+app.listen(5000, () => {
+    console.log("server is rinning on port 5000.");
 });
 
 

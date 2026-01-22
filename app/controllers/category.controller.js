@@ -1,6 +1,6 @@
 const Category = require("../models/category.model");
 
-exports.findAll = (req, res) => {
+exports.findAll= (req, res) => {
   Category.getAll((err, data) => {
     if (err)
       res.status(500).send({
